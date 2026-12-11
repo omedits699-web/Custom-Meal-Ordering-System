@@ -1,0 +1,72 @@
+
+class Meal:
+    def __init__(self):
+        self.main_meal = ""
+        self.side_dish = ""
+        self.drink = ""
+        self.dessert = ""
+
+    def showOrder(self):
+        print("Your Meal Order:")
+        print("Main Meal:", self.main_meal)
+        print("Side Dish:", self.side_dish)
+        print("Drink:", self.drink)
+        print("Dessert:", self.dessert)
+
+class MealBuilder:
+    def __init__(self):
+        self.meal = Meal()
+
+    def setMainMeal(self, main_meal):
+        self.meal.main_meal = main_meal
+        return self
+
+    def setSideDish(self, side_dish):
+        self.meal.side_dish = side_dish
+        return self
+
+    def setDrink(self, drink):
+        self.meal.drink = drink
+        return self
+
+    def setDessert(self, dessert):
+        self.meal.dessert = dessert
+        return self
+
+    def build(self):
+        return self.meal
+
+print("Customer 1 - Enter Your Meal Preferences")
+
+builder1 = MealBuilder()
+
+main = input("Enter Main Meal: ")
+side = input("Enter Side Dish: ")
+drink = input("Enter Drink: ")
+dessert = input("Enter Dessert: ")
+
+meal1 = (builder1
+         .setMainMeal(main)
+         .setSideDish(side)
+         .setDrink(drink)
+         .setDessert(dessert)
+         .build())
+
+meal1.showOrder()
+
+print("Customer 2 - Enter Your Meal Preferences")
+
+builder2 = MealBuilder()
+
+main = input("Enter Main Meal: ")
+side = input("Enter Side Dish: ")
+drink = input("Enter Drink: ")
+dessert = input("Enter Dessert: ")
+
+meal2 = (builder2
+         .setMainMeal(main)
+         .setSideDish(side)
+         .setDrink(drink)
+         .setDessert(dessert)
+         .build())
+meal2.showOrder()
